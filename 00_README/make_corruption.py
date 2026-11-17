@@ -24,7 +24,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 
 SOURCE_DIR = os.path.join(PROJECT_ROOT, "01_SOURCE")
-CORRUPTED_DIR = os.path.join(PROJECT_ROOT, "03_CORRUPTED")
+CORRUPTED_DIR = os.path.join(PROJECT_ROOT, "03_WORKING_COPY")
 MANIFEST_IN = os.path.join(PROJECT_ROOT, "02_GROUND_TRUTH", "source_manifest.csv")
 MANIFEST_OUT = os.path.join(PROJECT_ROOT, "02_GROUND_TRUTH", "corruption_manifest.csv")
 
