@@ -1,0 +1,39 @@
+# Environment Record — DF07
+# Date: 2026-10-07
+
+## Operating System
+- OS: Microsoft Windows 11 Home
+- Build: 10.0.26200
+- Architecture: AMD64 (x86_64)
+
+## Python
+- Version: 3.11.9
+- pip: 25.2
+
+## Python Packages
+- Pillow: 11.3.0
+- pandas: 3.0.3
+- matplotlib: 3.11.0
+- python-magic-bin: 0.4.14 (provides libmagic for Windows, equivalent to `file` command)
+
+## File Type Detection
+- file (Git Bash/MSYS): 5.46 (`/usr/bin/file`, magic file dari /usr/share/misc/magic)
+- python-magic-bin 0.4.14 (wraps libmagic; dipakai untuk deteksi batch dari skrip Python)
+
+## Hex Viewer
+- xxd: 2024-12-07 (Juergen Weigert), `/usr/bin/xxd`
+
+## Forensic Tools
+- TestDisk/PhotoRec: 7.2 (biner Windows di 04_DETECTION/testdisk-7.2, versi dari VERSION.txt: "7.2 Fri Feb 2 06:07:14 PM CET 2024"); termasuk photorec_win.exe, qphotorec_win.exe, fidentify_win.exe, testdisk_win.exe
+- Autopsy/TSK: NOT YET DECIDED (optional, P9)
+- ImageMagick: TIDAK TERPASANG (optional)
+
+## Notes
+- Environment is native Windows (not WSL).
+- Dua jalur identifikasi signature tersedia:
+  1. CLI `file` 5.46 dari Git Bash/MSYS (magic file /usr/share/misc/magic).
+  2. python-magic-bin 0.4.14 (libmagic) untuk pemanggilan batch dari skrip Python.
+  Keduanya memakai basis data magic sejenis; versi basis data tidak dijamin identik,
+  karena itu output keduanya dicatat terpisah pada raw results.
+- PhotoRec suite TERVERIFIKASI ada di 04_DETECTION/testdisk-7.2 (VERSION.txt = 7.2;
+  fidentify_win.exe diuji pada JPEG_01.jpg dan melaporkan "jpg").
