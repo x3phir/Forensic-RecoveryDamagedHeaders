@@ -5,14 +5,14 @@ Repositori ini memuat implementasi eksperimen digital forensik terkontrol untuk 
 
 ---
 
-## Status Progres Proyek: Minggu 3 (Sesuai Timeline)
+## Status Progres Proyek: Minggu 4 (Sesuai Timeline)
 
-Tahapan yang telah diselesaikan hingga **Minggu 3**:
+Tahapan yang telah diselesaikan hingga **Minggu 4**:
 - [x] **Minggu 1:** Mini proposal, identifikasi Research Questions (RQ1–RQ3), dan tinjauan literatur 10–15 referensi (`08_REPORT/mini_proposal.md`, `literature_matrix.md`).
 - [x] **Minggu 2:** Experimental design matrix, data dictionary, dan pre-registration (`08_REPORT/SUBMISSION_MINGGU_02.md`).
 - [x] **Minggu 3:** Pembuatan dataset baseline 45 citra sintetis (`01_SOURCE/`), pencatatan ground-truth hash SHA-256 (`02_GROUND_TRUTH/source_manifest.csv`), dan pelaksanaan **Pilot Study (5 kasus sampel)** (`08_REPORT/SUBMISSION_MINGGU_03.md`, `05_RAW_RESULTS/pilot_study_results.csv`).
-- [ ] **Minggu 4 (Next):** Eksperimen utama tahap 1 ($\ge 40\%$ target kasus).
-- [ ] **Minggu 5:** Eksperimen utama tahap 2 ($\ge 75\%$ target kasus).
+- [x] **Minggu 4:** Eksperimen utama tahap 1 (Injeksi korupsi 270 berkas di `03_WORKING_COPY/`, validasi biner beralgoritma zero-overwrite, uji deteksi pra-repair libmagic & Pillow, serta raw result CSV) (`08_REPORT/SUBMISSION_MINGGU_04.md`).
+- [ ] **Minggu 5 (Next):** Eksperimen utama tahap 2 (Prosedur transparent header repair berbasis ground-truth & validasi pemulihan).
 - [ ] **Minggu 6:** Replikasi 3x (R1, R2, R3) dan validasi silang.
 - [ ] **Minggu 7:** Analisis statistik dan minimal 4 visualisasi.
 - [ ] **Minggu 8:** Mini-paper ilmiah final (6–10 halaman) dan audit reproduksibilitas.

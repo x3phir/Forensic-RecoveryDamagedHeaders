@@ -1,0 +1,8 @@
+timestamp,evidence_id,action,location,sha256,operator,notes
+2026-10-07 19:10,E001-E045,baseline_creation,01_SOURCE,Recorded in source_manifest.csv,Harri Supriadi,Initial 45 synthetic images generated deterministically
+2026-10-07 19:15,E001-E045,ground_truth_lock,02_GROUND_TRUTH,Recorded in source_manifest.csv,Harri Supriadi,SHA-256 computed and baseline set to read-only
+2026-11-17 09:00,C001-C270,zero_overwrite_corruption,03_WORKING_COPY,Recorded in corruption_manifest.csv,Harri Supriadi,N-byte zero overwrite at offset 0 (L01 to L32)
+2026-11-18 08:41,C001-C270,signature_detection_scan,05_RAW_RESULTS,Logged in file_detection.csv,Harri Supriadi,Tested with python-magic (file cmd) - 0% correct
+2026-11-18 08:41,C001-C270,parser_openability_check,05_RAW_RESULTS,Logged in pillow_before_repair.csv,Harri Supriadi,Tested with Pillow parser - 0% openable
+2026-11-18 09:15,C001-C004,hex_inspection_capture,07_SCREENSHOTS,Sample verified,Mohammad Mudrik Mujayyin,Captured hex proof showing 0x00 at offset 0
+2026-11-18 09:30,C001-C004,os_viewer_check,07_SCREENSHOTS,Sample verified,Nadhif Arva Anargya,Captured Windows Photos error confirmation
