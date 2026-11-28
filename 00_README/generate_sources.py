@@ -43,8 +43,9 @@ MANIFEST_FILE = os.path.join(MANIFEST_DIR, "source_manifest.csv")
 # Helpers
 # ---------------------------------------------------------------------------
 def make_seed(fmt_name: str, idx: int) -> int:
-    """Deterministic per-image seed."""
-    return MASTER_SEED + hash((fmt_name, idx)) % (2**31)
+    """Deterministic per-image seed across Python processes (SHA-256 based)."""
+    digest = hashlib.sha256(f"{fmt_name}:{idx}".encode("utf-8")).digest()
+    return MASTER_SEED + (int.from_bytes(digest[:4], "big") % (2**31))
 
 
 def generate_image(fmt_name: str, idx: int, out_path: str, pil_format: str) -> None:
@@ -102,8 +103,11 @@ def main():
     manifest_dir = os.path.join(project_root, MANIFEST_DIR)
     manifest_file = os.path.join(project_root, MANIFEST_FILE)
 
-    os.makedirs(source_dir, exist_ok=True)
-    os.makedirs(manifest_dir, exist_ok=True)
+    # Guard against accidental overwrite of locked read-only baseline files.
+    existing = [f for f in os.listdir(source_dir) if os.path.isfile(os.path.join(source_dir, f))]
+    if existing and "--force" not in sys.argv:
+        print(f"ABORT: {source_dir} already contains {len(existing)} baseline file(s). Baseline is immutable (pass --force only in a clean scratch dir).")
+        return 1
 
     manifest_rows = []
 

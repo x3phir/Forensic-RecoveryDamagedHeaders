@@ -1,0 +1,8 @@
+rep=R3
+tool=file 5.45
+start=2026-11-29T05:08:35
+end=2026-11-29T05:08:54
+total_runtime_sec=18.876552
+files_processed=270
+detected_before=0
+detected_after=270

@@ -14,9 +14,14 @@ Verifies:
 import csv
 import hashlib
 import os
+import shutil
+import subprocess
 import sys
 
-import magic
+try:
+    import magic
+except ImportError:
+    magic = None
 from PIL import Image
 
 # ---------------------------------------------------------------------------
@@ -84,7 +89,17 @@ def main():
             errors.append(f"Expected {expected} {fmt} entries, found {actual}.")
 
     # File-level checks.
-    m = magic.Magic(mime=True)
+    if magic is not None:
+        m = magic.Magic(mime=True)
+        detect_mime = lambda p: m.from_file(p)
+        print("Using python-magic (libmagic) for MIME detection.")
+    else:
+        file_exe = shutil.which("file")
+        if not file_exe:
+            print("FATAL: Neither python-magic nor CLI `file` is available.")
+            return 1
+        detect_mime = lambda p: subprocess.check_output([file_exe, "--mime-type", "-b", p], text=True).strip()
+        print(f"python-magic unavailable; falling back to CLI `file` ({file_exe}).")
 
     for i, row in enumerate(rows, 1):
         filename = row["filename"]
@@ -110,7 +125,7 @@ def main():
             errors.append(f"[{filename}] First-64-bytes mismatch.")
 
         # 4. Magic detection.
-        detected_mime = m.from_file(filepath)
+        detected_mime = detect_mime(filepath)
         expected_mimes = [FORMAT_TO_MIME.get(fmt, "")]
         # BMP may be reported as image/bmp or image/x-ms-bmp.
         if fmt == "BMP":

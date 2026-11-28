@@ -1,0 +1,6 @@
+tool,cases_per_rep,replications,total_rows,identical_across_R1_R2_R3,reproducibility_rate,median_runtime_sec,iqr_runtime_sec,min_runtime_sec,max_runtime_sec
+PhotoRec 7.2 (photorec_win.exe),270,3,810,270,1.0000,2.070274,0.011778,2.057474,2.085524
+Pillow 12.2.0,270,3,810,270,1.0000,0.000584,0.000122,0.000449,0.126009
+fidentify 7.2,270,3,810,270,1.0000,0.060796,0.008317,0.050280,0.119754
+file 5.45,270,3,810,270,1.0000,0.068969,0.008207,0.061515,0.164247
+repair_headers.py 1.0,270,3,810,270,1.0000,0.000755,0.000233,0.000593,0.033758

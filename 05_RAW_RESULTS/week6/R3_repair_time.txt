@@ -1,0 +1,7 @@
+rep=R3
+tool=repair_headers.py 1.0
+start=2026-11-29T05:08:34
+end=2026-11-29T05:08:35
+total_runtime_sec=0.384337
+files_processed=270
+exact_repair=270

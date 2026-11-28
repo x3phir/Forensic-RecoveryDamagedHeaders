@@ -1,0 +1,8 @@
+rep=R1
+tool=Pillow 12.2.0
+start=2026-11-29T05:07:41
+end=2026-11-29T05:07:41
+total_runtime_sec=0.290028
+files_processed=270
+openable_before=0
+openable_after=270

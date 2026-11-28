@@ -1,0 +1,5 @@
+[2026-11-29T05:07:58] R1 repair=270/270 (0.3627s), file 5.45=0->270/270 (19.60s), Pillow 12.2.0=0->270/270 (0.2900s), fidentify 7.2=0->270/270 (16.57s)
+[2026-11-29T05:08:34] R2 repair=270/270 (0.2803s), file 5.45=0->270/270 (19.16s), Pillow 12.2.0=0->270/270 (0.1652s), fidentify 7.2=0->270/270 (16.76s)
+[2026-11-29T05:09:10] R3 repair=270/270 (0.3843s), file 5.45=0->270/270 (18.88s), Pillow 12.2.0=0->270/270 (0.1618s), fidentify 7.2=0->270/270 (16.01s)
+[2026-11-29T05:17:14] PhotoRec 7.2 W6: corrupted_reps=18/18 ok (carved=0), repaired_cv=6/6 ok (carved=6, openable=6)
+[2026-11-29T05:17:50] Finalized Week 6 data: master_results.csv=4050 rows (sha256=50ee306456d9d7ba07e0875157ab7c5a3fc4a4785fa13fdf5224bc0c9da2ec03), replication_summary.csv (sha256=0542367f95ed387431f3b829c0e2b33024b2e2087a739e2e21a81c4347af9815), cross_tool_comparison.csv (sha256=0915c232954a6f6a7f188946ea4b8c5c1fa775ac5544b2a0e182bf8ccf995361)
