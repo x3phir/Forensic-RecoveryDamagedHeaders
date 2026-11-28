@@ -1,0 +1,19 @@
+[2026-11-29T04:17:09] repair_headers.py 1.0: processed=270, exact_repair=270, failed=0, total_runtime_sec=0.401088, repair_hash_check_sha256=cdb06adbe3a7cff925b65188fc05b59c5938f5ca7650279fc49371f459b778ed
+[2026-11-29T04:17:48] file 5.45 pre-repair CLI check: detected=0/270, errors=0, runtime=19.4753s
+[2026-11-29T04:17:48] file 5.45 post-repair check: detected=270/270, errors=0, runtime=18.7628s, csv_sha256=a49e4818323eacbcb22814c34b5086cd0c83e387dee0d737bca49079f35bd908
+[2026-11-29T04:17:48] Pillow 12.2.0 post-repair check: open=270/270, verify=270/270, errors=0, runtime=0.1355s, csv_sha256=e1188cb205d078674434a8d9839bbeb5ff5882e938865c3f723f445a31624943
+[2026-11-29T04:17:48] Combined outputs: repair_results.csv sha256=b5421d6e3a2e9f3658c38b03023f5847c9ddc3954ba90bfbfc7e719a43c7e45a, master_results_m5.csv sha256=ffc45733b8783342bc3e3f9479e918b80b9c95076e4191db48d09fc227fdc59d, render_sheet=repaired_render_verification.png
+[2026-11-29T04:24:35] build_level_containers.py 1.0: built=6/6, runtime=0.238053s, container_sha256_txt=f4c9832a0bf4ec27806e8633778ac36a8a007c3d6690a4c9f899eb20f5247b7c
+[2026-11-29T04:24:53] PhotoRec 7.2 container carving attempt: containers=6, failed=6, runtime=0.0573s, error=[WinError 740] The requested operation requires elevation, log_sha256=b523d850296f62464aaf9b0712f1759cf0d0d5c8f7d4a403ceae87004b9d11cc
+[2026-11-29T04:24:53] fidentify 7.2 pre-repair scan: detected=0/270, errors=0, runtime=8.5749s, csv_sha256=ca1824129088220c73a2ec1f76dc23d467ae673dbc80ec8fe0007332bed04a00
+[2026-11-29T04:24:53] fidentify 7.2 post-repair scan: detected=270/270, errors=0, runtime=9.0185s, csv_sha256=f609123c020e3f28d69c9ed67c6b9e26fd3c69a5e8292e98d1a4fd4b86034593
+[2026-11-29T04:24:53] Updated master_results_m5.csv: rows=1350, sha256=6ffe78aac2f4535572edb2467e8ac55c1ce134e8009d7f03c18da22c601bd946
+[2026-11-29T04:26:59] PhotoRec 7.2 container carving attempt: containers=6, failed=6, runtime=0.0406s, error=[WinError 740] The requested operation requires elevation, log_sha256=eeec9678156a229dd69bedc5e0a04edcc3f3fa6e9154300a910e831e913ab633
+[2026-11-29T04:26:59] fidentify 7.2 pre-repair scan: detected=0/270, errors=0, runtime=8.9650s, csv_sha256=877d6ea944e13c82720807de1f43658ca08e9a6d97696dd62bc669edf1056e33
+[2026-11-29T04:26:59] fidentify 7.2 post-repair scan: detected=270/270, errors=0, runtime=8.7822s, csv_sha256=baa35f76e7932518aec8c5a28adeed507952104b68ebff4c871ba8f4af458636
+[2026-11-29T04:26:59] Updated master_results_m5.csv: rows=1350, sha256=c205198604b65da948ed514b299a2204f68c0ab38ec3435b24effaa82ae62b55
+[2026-11-29T04:28:35] PhotoRec 7.2 container carving attempt: containers=6, failed=0, runtime=12.5060s, error=, log_sha256=d0825cf981154a56739c79bb5289d169d9bd9ad996d5330b91eebb641ceed875
+[2026-11-29T04:28:35] fidentify 7.2 pre-repair scan: detected=0/270, errors=0, runtime=8.7217s, csv_sha256=3e3b551a10e3c5140c353f6212b8d4118528ee5c9691c6ad3d635514e1833fe0
+[2026-11-29T04:28:35] fidentify 7.2 post-repair scan: detected=270/270, errors=0, runtime=8.8428s, csv_sha256=17b0cf968bfd7e6cf362682360b049d4dac2192c88259cff735c1cac67bdca97
+[2026-11-29T04:28:35] Updated master_results_m5.csv: rows=1350, sha256=1d9d4b8b65b9690d39cb896c4f75549895af651bad51a0be99cfc88f0a35ee16
+[2026-11-29T04:30:21] Relocated photorec.log=e51d1736a23f1dfdc7f673d8b57279dba878c91bc5d6aad73039d83aba4292d8, fidentify.log=819bfba24fb8af6141958fb9056b3e9f365e296b0c6a3187f814bfb9a1761d09 to 05_RAW_RESULTS/; corrected 270 PhotoRec rows in master_results_m5.csv (detected=0, fn=1, 0 carved) sha256=9eacaf9f24445d5c0f0b0e46456f340c64229e00eca39d1f5dba194c841c36d4; SUBMISSION_MINGGU_05.md sha256=ced5c86d89b98714f13eef5b096ac0d26b7edb7e094546ffe826a1519b713e8e

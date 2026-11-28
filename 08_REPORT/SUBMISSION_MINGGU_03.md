@@ -49,9 +49,9 @@ Berikut adalah tabel representatif data ground truth baseline yang tersimpan pad
 | `PNG_01.png` | PNG | 64×64 | 350 | `b382e6faae537db653a3d920d6f0d4fc3c7c82d3234848dd4aa3f82ace16fe55` | `89504e470d0a1a0a0000000d49484452` |
 | `PNG_02.png` | PNG | 64×64 | 214 | `1324d1bf798dfda3dbebcd933a054a650fd56596bb57177a4579d2dd8082dc77` | `89504e470d0a1a0a0000000d49484452` |
 | `PNG_03.png` | PNG | 64×64 | 223 | `4d846719d7d5d1af6b1b438308a8416e52cde895cbef060c718ba09c4bb82d84` | `89504e470d0a1a0a0000000d49484452` |
-| `BMP_01.bmp` | BMP | 64×64 | 12.342 | `00448154674d8122c222ff474b77f59d5750fc681d431cba5c024508ecf661ca` | `424d3630000000000000360000002800` |
-| `BMP_02.bmp` | BMP | 64×64 | 12.342 | `9622d1dd2a0fe5c862dcb1601633519fe7f2010874e17ddb08e235e1281ca823` | `424d3630000000000000360000002800` |
-| `BMP_03.bmp` | BMP | 64×64 | 12.342 | `10bc93aa4feae6223838276f82ea1aa33a6f958ef0fd40e2101df4f686c52a3b` | `424d3630000000000000360000002800` |
+| `BMP_01.bmp` | BMP | 64×64 | 12.342 | `fc6443477d5e88e2874f1ebc022da39313494b37e40ce8fe3cdd21804709feb1` | `424d3630000000000000360000002800` |
+| `BMP_02.bmp` | BMP | 64×64 | 12.342 | `3b3f8a12d886ceaeadbe969afdadb4c7750823fa6333dc42ec72ede248abcbd0` | `424d3630000000000000360000002800` |
+| `BMP_03.bmp` | BMP | 64×64 | 12.342 | `3a958ae485d3d9ffe39789b58fa3d3b251dcb8a767db9c29c2d992a3b65c7a4d` | `424d3630000000000000360000002800` |
 
 *(Catatan: Keseluruhan 45 baris hash lengkap tersedia di berkas `02_GROUND_TRUTH/source_manifest.csv`).*
 
@@ -83,9 +83,9 @@ Untuk menguji kehandalan protokol sebelum eksekusi massal (270 kasus), dipilih *
 |---|:---:|---|:---:|:---:|:---:|:---:|
 | **Pilot 1** | `JPEG_01` (L01: 1-byte) | `fce71acb6e...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`e845ea5e68...`) |
 | **Pilot 2** | `JPEG_02` (L08: 8-byte) | `3462ef8c9c...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`384df11bb5...`) |
-| **Pilot 3** | `PNG_01` (L01: 1-byte) | `cb927bb13c...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`b382e6faae...`) |
-| **Pilot 4** | `PNG_02` (L16: 16-byte)| `94c4fe3057...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`1324d1bf79...`) |
-| **Pilot 5** | `BMP_01` (L02: 2-byte) | `2c53a6e355...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`0044815467...`) |
+| **Pilot 3** | `PNG_01` (L01: 1-byte) | `842030156d...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`b382e6faae...`) |
+| **Pilot 4** | `PNG_02` (L16: 16-byte)| `66501a96fc...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`1324d1bf79...`) |
+| **Pilot 5** | `BMP_01` (L02: 2-byte) | `d69f6b29d3...` | **GAGAL** (`application/octet-stream` / `data`) | **GAGAL** (`UnidentifiedImageError`) | **BERHASIL** (Dapat dibuka & dirender) | **YA (100% Cocok)** (`fc6443477d...`) |
 
 ---
 

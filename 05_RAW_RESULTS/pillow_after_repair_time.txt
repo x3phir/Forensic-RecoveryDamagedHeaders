@@ -1,0 +1,9 @@
+tool=Pillow 12.2.0
+target=E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\repaired
+start=2026-11-29T04:17:48
+end=2026-11-29T04:17:48
+total_runtime_sec=0.135546
+files_processed=270
+open_success=270
+verify_success=270
+errors=0

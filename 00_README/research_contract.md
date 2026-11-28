@@ -175,7 +175,7 @@ The following independence constraints must hold:
 
 ---
 
-## 11. Case ID Scheme
+## 11. Case ID Scheme & Canonical CSV Schema
 
 Format: `DF07-{FORMAT}-{ID}-{LEVEL}-{RUN}-{TOOL}`
 
@@ -183,6 +183,8 @@ Examples:
 - `DF07-JPEG-01-L08-R1-file`
 - `DF07-PNG-05-L16-R2-pillow`
 - `DF07-BMP-12-L32-R1-repair`
+
+All aggregated result CSVs (`master_results.csv` and stage outputs) must follow the canonical 25-column Data Dictionary (Module §6.G + §8.1) defined in `08_REPORT/pre_registration.md` §6 and `08_REPORT/SUBMISSION_MINGGU_02.md` §5.
 
 ---
 

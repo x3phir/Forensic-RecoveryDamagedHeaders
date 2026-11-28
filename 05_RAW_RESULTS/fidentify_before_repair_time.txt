@@ -1,0 +1,8 @@
+tool=fidentify 7.2
+target=E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\03_WORKING_COPY
+start=2026-11-29T04:28:17
+end=2026-11-29T04:28:26
+total_runtime_sec=8.721703
+files_processed=270
+detected_correct=0
+errors=0

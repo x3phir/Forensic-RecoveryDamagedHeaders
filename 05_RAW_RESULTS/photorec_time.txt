@@ -1,0 +1,7 @@
+tool=PhotoRec 7.2 (photorec_win.exe)
+start=2026-11-29T04:28:05
+end=2026-11-29T04:28:17
+total_runtime_sec=12.505983
+containers_attempted=6
+success_count=6
+failed_count=0

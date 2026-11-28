@@ -74,7 +74,11 @@ Computed per format × tool.
 - With 15 files per format and 6 levels, cell sizes are small (N=15).
 - We report rates and thresholds; formal hypothesis testing (e.g., chi-square)
   may lack power and is not required by the module.
-- Reproducibility is assessed via 3 replicate runs.
+- Reproducibility is assessed via 3 replicate runs (`R1`, `R2`, `R3`).
+- Canonical `case_id` format (`DF07-{FORMAT}-{ID}-{LEVEL}-R{RUN}-{TOOL}`) and the unified
+  25-column Data Dictionary (Module §6.G + §8.1) are specified in
+  `08_REPORT/pre_registration.md` and `08_REPORT/SUBMISSION_MINGGU_02.md`.
+- Failed runs are never deleted; see `00_README/research_contract.md` §8–9.
 
 ---
 

@@ -1,0 +1,216 @@
+
+Using locale 'C.UTF-8'.
+
+
+Sun Nov 29 04:28:07 2026
+Command line: PhotoRec /log /d E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\photorec_out\L01 /cmd E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L01.dd fileopt,everything,disable,jpg,enable,png,enable,bmp,enable,search
+
+PhotoRec 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Windows 8 (9200)
+Compiler: GCC 11.2, Cygwin 3001.4
+ext2fs lib: 1.45.3, ntfs lib: available, ewf lib: 20140608, libjpeg: libjpeg-turbo-1.5.3, curses lib: ncurses 6.1
+Hard disk list
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L01.dd - 395 KB / 385 KiB - CHS , sector size=512
+
+Partition table type defaults to None
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L01.dd - 395 KB / 385 KiB (RO)
+Partition table type: None
+   P Unknown                  0   0  1     0  12 16        771
+
+Interface File Select
+5 first-level signatures enabled
+
+Analyse
+   P Unknown                  0   0  1     0  12 16        771
+Pass 0 (blocksize=512) STATUS_FIND_OFFSET
+blocksize=65536, offset=0
+Elapsed time 0h00m00s
+Pass 1 (blocksize=65536) STATUS_EXT2_OFF
+Elapsed time 0h00m00s
+Pass 1 +0 file
+Total: 0 files found
+
+896 sectors contain unknown data, 0 invalid files found and rejected.
+PhotoRec exited normally.
+
+Using locale 'C.UTF-8'.
+
+
+Sun Nov 29 04:28:09 2026
+Command line: PhotoRec /log /d E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\photorec_out\L02 /cmd E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L02.dd fileopt,everything,disable,jpg,enable,png,enable,bmp,enable,search
+
+PhotoRec 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Windows 8 (9200)
+Compiler: GCC 11.2, Cygwin 3001.4
+ext2fs lib: 1.45.3, ntfs lib: available, ewf lib: 20140608, libjpeg: libjpeg-turbo-1.5.3, curses lib: ncurses 6.1
+Hard disk list
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L02.dd - 395 KB / 385 KiB - CHS , sector size=512
+
+Partition table type defaults to None
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L02.dd - 395 KB / 385 KiB (RO)
+Partition table type: None
+   P Unknown                  0   0  1     0  12 16        771
+
+Interface File Select
+5 first-level signatures enabled
+
+Analyse
+   P Unknown                  0   0  1     0  12 16        771
+Pass 0 (blocksize=512) STATUS_FIND_OFFSET
+blocksize=65536, offset=0
+Elapsed time 0h00m00s
+Pass 1 (blocksize=65536) STATUS_EXT2_OFF
+Elapsed time 0h00m00s
+Pass 1 +0 file
+Total: 0 files found
+
+896 sectors contain unknown data, 0 invalid files found and rejected.
+PhotoRec exited normally.
+
+Using locale 'C.UTF-8'.
+
+
+Sun Nov 29 04:28:11 2026
+Command line: PhotoRec /log /d E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\photorec_out\L04 /cmd E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L04.dd fileopt,everything,disable,jpg,enable,png,enable,bmp,enable,search
+
+PhotoRec 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Windows 8 (9200)
+Compiler: GCC 11.2, Cygwin 3001.4
+ext2fs lib: 1.45.3, ntfs lib: available, ewf lib: 20140608, libjpeg: libjpeg-turbo-1.5.3, curses lib: ncurses 6.1
+Hard disk list
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L04.dd - 395 KB / 385 KiB - CHS , sector size=512
+
+Partition table type defaults to None
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L04.dd - 395 KB / 385 KiB (RO)
+Partition table type: None
+   P Unknown                  0   0  1     0  12 16        771
+
+Interface File Select
+5 first-level signatures enabled
+
+Analyse
+   P Unknown                  0   0  1     0  12 16        771
+Pass 0 (blocksize=512) STATUS_FIND_OFFSET
+blocksize=65536, offset=0
+Elapsed time 0h00m00s
+Pass 1 (blocksize=65536) STATUS_EXT2_OFF
+Elapsed time 0h00m00s
+Pass 1 +0 file
+Total: 0 files found
+
+896 sectors contain unknown data, 0 invalid files found and rejected.
+PhotoRec exited normally.
+
+Using locale 'C.UTF-8'.
+
+
+Sun Nov 29 04:28:13 2026
+Command line: PhotoRec /log /d E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\photorec_out\L08 /cmd E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L08.dd fileopt,everything,disable,jpg,enable,png,enable,bmp,enable,search
+
+PhotoRec 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Windows 8 (9200)
+Compiler: GCC 11.2, Cygwin 3001.4
+ext2fs lib: 1.45.3, ntfs lib: available, ewf lib: 20140608, libjpeg: libjpeg-turbo-1.5.3, curses lib: ncurses 6.1
+Hard disk list
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L08.dd - 395 KB / 385 KiB - CHS , sector size=512
+
+Partition table type defaults to None
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L08.dd - 395 KB / 385 KiB (RO)
+Partition table type: None
+   P Unknown                  0   0  1     0  12 16        771
+
+Interface File Select
+5 first-level signatures enabled
+
+Analyse
+   P Unknown                  0   0  1     0  12 16        771
+Pass 0 (blocksize=512) STATUS_FIND_OFFSET
+blocksize=65536, offset=0
+Elapsed time 0h00m00s
+Pass 1 (blocksize=65536) STATUS_EXT2_OFF
+Elapsed time 0h00m00s
+Pass 1 +0 file
+Total: 0 files found
+
+896 sectors contain unknown data, 0 invalid files found and rejected.
+PhotoRec exited normally.
+
+Using locale 'C.UTF-8'.
+
+
+Sun Nov 29 04:28:15 2026
+Command line: PhotoRec /log /d E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\photorec_out\L16 /cmd E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L16.dd fileopt,everything,disable,jpg,enable,png,enable,bmp,enable,search
+
+PhotoRec 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Windows 8 (9200)
+Compiler: GCC 11.2, Cygwin 3001.4
+ext2fs lib: 1.45.3, ntfs lib: available, ewf lib: 20140608, libjpeg: libjpeg-turbo-1.5.3, curses lib: ncurses 6.1
+Hard disk list
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L16.dd - 395 KB / 385 KiB - CHS , sector size=512
+
+Partition table type defaults to None
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L16.dd - 395 KB / 385 KiB (RO)
+Partition table type: None
+   P Unknown                  0   0  1     0  12 16        771
+
+Interface File Select
+5 first-level signatures enabled
+
+Analyse
+   P Unknown                  0   0  1     0  12 16        771
+Pass 0 (blocksize=512) STATUS_FIND_OFFSET
+blocksize=65536, offset=0
+Elapsed time 0h00m00s
+Pass 1 (blocksize=65536) STATUS_EXT2_OFF
+Elapsed time 0h00m00s
+Pass 1 +0 file
+Total: 0 files found
+
+896 sectors contain unknown data, 0 invalid files found and rejected.
+PhotoRec exited normally.
+
+Using locale 'C.UTF-8'.
+
+
+Sun Nov 29 04:28:17 2026
+Command line: PhotoRec /log /d E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\photorec_out\L32 /cmd E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L32.dd fileopt,everything,disable,jpg,enable,png,enable,bmp,enable,search
+
+PhotoRec 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Windows 8 (9200)
+Compiler: GCC 11.2, Cygwin 3001.4
+ext2fs lib: 1.45.3, ntfs lib: available, ewf lib: 20140608, libjpeg: libjpeg-turbo-1.5.3, curses lib: ncurses 6.1
+Hard disk list
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L32.dd - 395 KB / 385 KiB - CHS , sector size=512
+
+Partition table type defaults to None
+Disk E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\containers\L32.dd - 395 KB / 385 KiB (RO)
+Partition table type: None
+   P Unknown                  0   0  1     0  12 16        771
+
+Interface File Select
+5 first-level signatures enabled
+
+Analyse
+   P Unknown                  0   0  1     0  12 16        771
+Pass 0 (blocksize=512) STATUS_FIND_OFFSET
+blocksize=65536, offset=0
+Elapsed time 0h00m00s
+Pass 1 (blocksize=65536) STATUS_EXT2_OFF
+Elapsed time 0h00m00s
+Pass 1 +0 file
+Total: 0 files found
+
+896 sectors contain unknown data, 0 invalid files found and rejected.
+PhotoRec exited normally.

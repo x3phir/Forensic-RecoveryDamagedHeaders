@@ -19,9 +19,9 @@
 - **Replikasi:** Setiap pengujian tool (deteksi, parser, dan repair) akan diulang sebanyak **3 kali iterasi independen (R1, R2, R3)** untuk mengukur stabilitas runtime dan reproducibility.
 
 ## 4. Kriteria Excluded / Failed Run
-- Eksekusi yang terhenti di tengah jalan karena error sistem (seperti Windows UAC permission block pada PhotoRec atau memori penuh) **tidak boleh dihapus** dari log.
-- Eksekusi tersebut akan tetap dicatat dalam file log dan Master CSV dengan nilai parameter `notes` berisi pesan error lengkap (misalnya: "[WinError 740] elevation required").
-- Data yang gagal tersebut akan dikecualikan dari perhitungan metrik deteksi (karena gagal dieksekusi), tetapi masuk dalam laporan hambatan teknis.
+- Sesuai `00_README/research_contract.md` §8–9, **tidak ada kasus yang dikecualikan a priori**.
+- Eksekusi yang terhenti atau gagal karena error sistem (misalnya crash tool, file tidak terbaca, atau error permission) **tidak boleh dihapus** dari log atau CSV.
+- Failed run tetap dicatat pada `notes` beserta pesan error lengkap, tool, versi, dan timestamp, tetap dihitung dalam analisis reproducibility (`reproducibility_rate`), dan hanya dikecualikan dari metrik akurasi bila crash terjadi sebelum output dihasilkan (dengan penyesuaian denominator yang didokumentasikan).
 
 ## 5. Matriks Skenario (Experimental Matrix)
 | Format | Tingkat Korupsi (Byte) | Minimal Source Images | Total Kasus (Corrupted) |
@@ -31,21 +31,37 @@
 | BMP    | 1, 2, 4, 8, 16, 32     | 15                    | 90                      |
 | **Total** |                     | **45**                | **270**                 |
 
-## 6. Data Dictionary (Kamus Data CSV)
-Kolom berikut akan membentuk `master_results.csv`:
-| Field | Tipe Data | Deskripsi |
-|-------|-----------|-----------|
-| `student_id` | String | DF07 |
-| `case_id` | String | ID unik, format: DF07-[FORMAT]-L[BYTE]-[RUN] (cth: DF07-JPEG_01-L04-R2) |
-| `scenario` | String | Kode kondisi eksperimen (cth: L01, L16) |
-| `tool` | String | Nama alat dan versi (cth: python-magic 0.4.27, PhotoRec 7.2, Pillow 10.x) |
-| `evidence_type` | String | Format file gambar target (JPEG, PNG, BMP) |
-| `ground_truth_id` | String | Nama file sumber asli (cth: JPEG_01.jpg) |
-| `ground_truth` | String | Kondisi yang diharapkan dari file (Format asli) |
-| `detected` | Integer | 1 jika format terdeteksi benar, 0 jika gagal |
-| `opens_before` | Integer | 1 jika file bisa dibuka sebelum repair, 0 jika tidak |
-| `repair_attempted` | Integer | 1 jika prosedur repair diujikan pada file ini, 0 jika tidak |
-| `opens_after` | Integer | 1 jika file bisa dibuka setelah repair, 0 jika tidak |
-| `hash_after_repair_match` | Integer | 1 jika SHA256 repair identik dengan baseline, 0 jika beda |
-| `runtime_sec` | Float | Durasi eksekusi dalam detik per run |
-| `notes` | String | Catatan error atau anomali jika terjadi kegagalan sistem |
+## 6. Format `case_id` & Data Dictionary Kanonik (Modul §3.2, §6.G, §8.1)
+Format `case_id` tunggal yang berlaku di seluruh CSV hasil (Minggu 4–8):
+- `DF07-{FORMAT}-{ID}-{LEVEL}-R{RUN}-{TOOL}`
+- Contoh: `DF07-JPEG-01-L04-R1-file`, `DF07-PNG-05-L16-R2-pillow`, `DF07-BMP-12-L32-R1-repair`.
+
+Kolom berikut membentuk `master_results.csv` (menggabungkan seluruh field wajib Modul Bagian 6.G dan 8.1, tanpa merged cell):
+
+| Field | Tipe Data | Sumber Modul | Nilai / Deskripsi |
+|-------|-----------|:------------:|-------------------|
+| `student_id` | String | §8.1 | `DF07` |
+| `case_id` | String | §3.2, §6.G, §8.1 | `DF07-{FORMAT}-{ID}-{LEVEL}-R{RUN}-{TOOL}` (unik per baris) |
+| `scenario` | String | §8.1 | Kode kondisi (`L01`, `L02`, `L04`, `L08`, `L16`, `L32`) |
+| `source_id` | String | §6.G | Nama file sumber baseline di `source_manifest.csv` (cth: `JPEG_01.jpg`) |
+| `file_type` | String | §6.G | Format file target (`JPEG`, `PNG`, `BMP`) |
+| `evidence_type` | String | §8.1 | Format evidence (`JPEG`, `PNG`, `BMP`) |
+| `corruption_bytes` | Integer | §6.G | Jumlah byte awal yang ditimpa (`1`, `2`, `4`, `8`, `16`, `32`) |
+| `corruption_offset` | String | §6.G | Rentang offset byte yang dirusak (`0-0`, `0-1`, `0-3`, `0-7`, `0-15`, `0-31`) |
+| `tool` | String | §6.G, §8.1 | Nama dan versi tool (cth: `file 5.45`, `python-magic 0.4.14`, `Pillow 12.2.0`, `PhotoRec 7.2`, `repair_headers.py 1.0`) |
+| `ground_truth_id` | String | §8.1 | ID/nama file ground truth (`JPEG_01.jpg` s.d. `BMP_15.bmp`) |
+| `ground_truth` | String | §8.1 | Kelas target ground truth (`JPEG`, `PNG`, `BMP`) |
+| `identified_type` | String | §6.G | Tipe/MIME yang dilaporkan detector (atau `NA` pada run repair murni) |
+| `detected` | Integer | §8.1 | `1` jika deteksi sesuai `ground_truth`, `0` jika gagal/salah, `NA` jika tidak relevan |
+| `tp` | Integer | §8.1 | `1` atau `0` (True Positive) |
+| `fp` | Integer | §8.1 | `1` atau `0` (False Positive) |
+| `tn` | Integer | §8.1 | `1` atau `0` (True Negative) |
+| `fn` | Integer | §8.1 | `1` atau `0` (False Negative) |
+| `opens_before` | Integer | §6.G | `1` jika dapat dibuka sebelum repair, `0` jika tidak |
+| `repair_attempted` | Integer | §6.G | `1` jika prosedur repair dijalankan pada file ini, `0` jika tidak |
+| `opens_after` | Integer | §6.G | `1` jika dapat dibuka setelah repair, `0` jika tidak (`NA` pada run pre-repair) |
+| `hash_after_repair_match` | Integer | §6.G | `1` jika SHA-256 pasca-repair sama dengan SHA-256 original, `0` jika berbeda |
+| `sha256_before` | String | §8.1 | SHA-256 input sebelum aksi tool (working copy terkorupsi) |
+| `sha256_after` | String | §8.1 | SHA-256 output setelah repair/ekstraksi (atau sama dengan `sha256_before` untuk read-only scan) |
+| `runtime_sec` | Float | §6.G, §8.1 | Durasi proses dalam detik (`*_time.txt` / `time.perf_counter()`) |
+| `notes` | String | §8.1 | Pesan error, exception, atau observasi penting |

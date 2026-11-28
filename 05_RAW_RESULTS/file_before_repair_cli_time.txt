@@ -1,0 +1,8 @@
+tool=file 5.45
+target=E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\03_WORKING_COPY
+start=2026-11-29T04:17:09
+end=2026-11-29T04:17:29
+total_runtime_sec=19.475288
+files_processed=270
+detected_correct=0
+errors=0

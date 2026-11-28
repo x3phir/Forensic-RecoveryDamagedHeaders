@@ -1,0 +1,8 @@
+tool=file 5.45
+target=E:\UPIEDUN\forensikDigital\DF07\Forensic-RecoveryDamagedHeaders\04_TOOL_OUTPUT\repaired
+start=2026-11-29T04:17:29
+end=2026-11-29T04:17:48
+total_runtime_sec=18.762824
+files_processed=270
+detected_correct=270
+errors=0

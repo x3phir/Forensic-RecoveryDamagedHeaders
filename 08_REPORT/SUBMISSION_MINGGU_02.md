@@ -88,31 +88,37 @@ Setiap file baseline sintetis memiliki struktur byte standar pada offset awal ya
 
 ---
 
-## 5. Data Dictionary (Kamus Data CSV)
+## 5. Data Dictionary (Kamus Data CSV Kanonik)
 
-File hasil eksperimen agregat (`master_results.csv`) disusun mengikuti struktur kamus data standar berikut tanpa *merged cell*:
+File hasil eksperimen agregat (`master_results.csv`) mengikuti skema tunggal yang menggabungkan seluruh field wajib Modul Bagian 6.G dan 8.1 tanpa *merged cell*, dengan format `case_id` tunggal `DF07-{FORMAT}-{ID}-{LEVEL}-R{RUN}-{TOOL}`:
 
 | Nama Kolom | Tipe Data | Nilai yang Diizinkan | Deskripsi Operasional |
 |---|:---:|---|---|
-| `student_id` | String | `DF07` | Kode identitas sub-riset kelompok. |
-| `case_id` | String | Format: `DF07-[FMT]-[ID]-L[LV]-[RUN]-[TOOL]` | Pengidentifikasi unik setiap unit pengujian (misal: `DF07-JPEG-01-L04-R1-file`). |
-| `scenario` | String | `header_corruption` | Kategori skenario kerusakan yang diuji. |
-| `source_id` | String | `01` s.d. `15` | Nomor indeks file sumber ground truth. |
-| `file_type` | String | `JPEG`, `PNG`, `BMP` | Format ground truth file yang diuji. |
-| `corruption_bytes`| Integer| `1`, `2`, `4`, `8`, `16`, `32` | Jumlah byte yang ditimpa dengan nilai `0x00`. |
-| `corruption_offset`| Integer| `0` | Offset awal titik injeksi kerusakan byte. |
-| `tool` | String | `python-magic (file)`, `Pillow` | Nama perangkat lunak uji yang mengevaluasi file. |
-| `evidence_type` | String | `signature`, `parser` | Klasifikasi metodologi evaluasi tool. |
-| `ground_truth_id` | String | Nama file asli (cth: `JPEG_01.jpg`) | Referensi file sumber tak termodifikasi. |
-| `ground_truth` | String | `JPEG`, `PNG`, `BMP` | Label kebenaran dasar format file. |
-| `identified_type` | String | MIME type / string format / `UNKNOWN` | Hasil pendeteksian aktual yang dilaporkan tool. |
-| `detected` | Integer | `1` atau `0` | `1` jika `identified_type` sesuai `ground_truth`, `0` jika salah/unknown. |
-| `opens_before` | String | `1`, `0`, atau `NA` | Kemampuan parser membuka file korup (`1`: berhasil, `0`: exception/gagal, `NA`: jika tool adalah signature). |
-| `repair_attempted`| Integer| `1` atau `0` | `1` jika file dilakukan prosedur perbaikan header ground truth. |
-| `opens_after` | String | `1`, `0`, atau `NA` | Kemampuan parser membuka file setelah proses perbaikan selesai. |
-| `hash_after_repair_match` | Integer | `1` atau `0` | `1` jika SHA-256 file repaired sama persis dengan baseline source; `0` jika beda. |
-| `runtime_sec` | Float | Nilai floating point $\ge 0.0$ | Durasi komputasi yang diukur dengan `time.perf_counter()`. |
-| `notes` | String | Teks bebas | Keterangan tambahan atau galat eksekusi (cth: pesan exception). |
+| `student_id` | String | `DF07` | Kode identitas sub-riset kelompok (Modul §8.1). |
+| `case_id` | String | `DF07-{FORMAT}-{ID}-{LEVEL}-R{RUN}-{TOOL}` | ID unik unit pengujian (misal: `DF07-JPEG-01-L04-R1-file`, `DF07-BMP-12-L32-R1-repair`). |
+| `scenario` | String | `L01`, `L02`, `L04`, `L08`, `L16`, `L32` | Kode kondisi level kerusakan (Modul §8.1). |
+| `source_id` | String | `JPEG_01.jpg` s.d. `BMP_15.bmp` | ID/nama file sumber sintetis menurut `source_manifest.csv` (Modul §6.G). |
+| `file_type` | String | `JPEG`, `PNG`, `BMP` | Format ground truth file yang diuji (Modul §6.G). |
+| `evidence_type` | String | `JPEG`, `PNG`, `BMP` | Tipe evidence untuk master CSV bersama (Modul §8.1). |
+| `corruption_bytes` | Integer | `1`, `2`, `4`, `8`, `16`, `32` | Jumlah byte awal yang ditimpa dengan `0x00` (Modul §6.G). |
+| `corruption_offset` | String | `0-0`, `0-1`, `0-3`, `0-7`, `0-15`, `0-31` | Rentang offset byte yang dirusak (Modul §6.G). |
+| `tool` | String | `<nama> <versi>` | Nama dan versi tool yang digunakan (misal: `file 5.45`, `Pillow 12.2.0`, `PhotoRec 7.2`, `repair_headers.py 1.0`). |
+| `ground_truth_id` | String | `JPEG_01.jpg` s.d. `BMP_15.bmp` | Referensi file sumber tak termodifikasi (Modul §8.1). |
+| `ground_truth` | String | `JPEG`, `PNG`, `BMP` | Label kebenaran dasar format file (Modul §8.1). |
+| `identified_type` | String | MIME type / format / `data` / `UNKNOWN` / `NA` | Hasil pendeteksian aktual yang dilaporkan tool (Modul §6.G). |
+| `detected` | Integer | `1`, `0`, atau `NA` | `1` jika `identified_type` sesuai `ground_truth`, `0` jika salah/unknown (Modul §8.1). |
+| `tp` | Integer | `1`, `0`, atau `NA` | True Positive classification (Modul §8.1). |
+| `fp` | Integer | `1`, `0`, atau `NA` | False Positive classification (Modul §8.1). |
+| `tn` | Integer | `1`, `0`, atau `NA` | True Negative classification (Modul §8.1). |
+| `fn` | Integer | `1`, `0`, atau `NA` | False Negative classification (Modul §8.1). |
+| `opens_before` | Integer | `1` atau `0` | `1` jika file dapat dibuka parser sebelum repair, `0` jika tidak (Modul §6.G). |
+| `repair_attempted` | Integer | `1` atau `0` | `1` jika prosedur repair header dijalankan pada file ini, `0` jika tidak (Modul §6.G). |
+| `opens_after` | Integer | `1`, `0`, atau `NA` | `1` jika file dapat dibuka setelah repair, `0` jika gagal, `NA` jika `repair_attempted=0` (Modul §6.G). |
+| `hash_after_repair_match` | Integer | `1`, `0`, atau `NA` | `1` jika SHA-256 hasil repair identik dengan baseline, `0` jika beda, `NA` jika `repair_attempted=0` (Modul §6.G). |
+| `sha256_before` | String | 64-hex SHA-256 | Hash working input sebelum aksi tool (Modul §8.1). |
+| `sha256_after` | String | 64-hex SHA-256 atau `NA` | Hash output setelah repair/ekstraksi (Modul §8.1). |
+| `runtime_sec` | Float | $\ge 0.0$ | Durasi proses dalam detik dari `*_time.txt` / `time.perf_counter()` (Modul §6.G, §8.1). |
+| `notes` | String | Teks bebas | Catatan error, exception, atau observasi penting (Modul §8.1). |
 
 ---
 

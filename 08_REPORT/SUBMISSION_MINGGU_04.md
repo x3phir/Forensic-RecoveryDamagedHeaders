@@ -128,3 +128,4 @@ Sesuai template standar Bagian 8.3 modul, berikut adalah pencatatan rantai penja
 | 2026-11-18 08:41 | C001–C270 | Pre-Repair Parser Verification (`Pillow`) | `05_RAW_RESULTS/` | Output: `pillow_before_repair.csv` | Harri Supriadi |
 | 2026-11-18 09:15 | C001–C004 | Manual Hex Inspection & Evidence Capture | `07_SCREENSHOTS/` | *Verified 0x00 Overwrite* | M. Mudrik Mujayyin |
 | 2026-11-18 09:30 | C001–C004 | OS Application Failure Observation | `07_SCREENSHOTS/` | *Verified Unopened in Photos/Paint* | Nadhif Arva Anargya |
+| 2026-11-29 03:47 | E001–E045 | Filesystem Read-Only Lock (`attrib +R`) & Pilot Hash Reconciliation | `01_SOURCE/` | *45/45 cocok source_manifest.csv* | Nadhif Arva Anargya |
