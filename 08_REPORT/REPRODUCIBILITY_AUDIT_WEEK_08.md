@@ -42,7 +42,10 @@ Selama audit silang antara `master_results.csv`, `photorec_repaired_check.csv`, 
    - *Perbaikan:* Legenda dipindahkan ke atas sumbu grafik (`bbox_to_anchor`) dan seluruh 4 gambar diverifikasi secara visual tanpa tumpang-tindih.
 3. **Penambahan Skrip Reproducible Minggu 7 & Builder PDF Minggu 8:**
    - *Temuan:* Repositori sebelumnya menyimpan 4 CSV dan 4 gambar Minggu 7 tanpa skrip pembangkitnya di `00_README/`.
-   - *Perbaikan:* Ditambahkan `00_README/generate_week7_analysis.py` (SHA-256 `df43634e5ab874ae`) dan `00_README/build_mini_paper_pdf.py` (SHA-256 `f7026514f5a5e52a`) sehingga seluruh tabel, grafik, dan PDF mini-paper dapat diregenerasi secara deterministik.
+   - *Perbaikan:* Ditambahkan `00_README/generate_week7_analysis.py` dan `00_README/build_mini_paper_pdf.py` (SHA-256 `f7026514f5a5e52a`) sehingga seluruh tabel, grafik, dan PDF mini-paper dapat diregenerasi secara deterministik.
+4. **Perbaikan Kolom Pra-Repair pada `00_README/generate_week7_analysis.py` (Sinkronisasi CSV Minggu 7):**
+   - *Temuan:* Pada versi awal `generate_week7_analysis.py`, pembacaan kolom `detected` dari `master_results.csv` untuk `file 5.45` dan `fidentify 7.2` mengambil status **sesudah repair** (`1`), sehingga 3 CSV (`week7_thresholds_summary.csv`, `week7_classification_recovery_metrics.csv`, dan `week7_paired_comparison.csv`) keliru melaporkan 0% kegagalan pra-repair dan `0.0` *agreement rate*, bertentangan dengan `R1_{file,fidentify}.csv`, `cross_tool_comparison.csv`, `MINI_PAPER`, dan grafik.
+   - *Perbaikan:* `generate_week7_analysis.py` diperbarui agar mengambil `detected_before` dari `05_RAW_RESULTS/week6/R1_{file,fidentify}.csv` (dengan *fallback* parsing `notes` di `master_results.csv`) untuk metrik pra-repair, memakai `detected` untuk deteksi pasca-repair, dan menurunkan array Gambar 1, 2, dan 4 langsung dari data. Keempat CSV (`06_ANALYSIS/week7_*.csv`) dan keempat gambar 300 DPI diregenerasi ulang (seluruh 270 kasus pra-repair kini konsisten `0/270` gagal serentak dan `agreement_rate = 1.0`).
 
 ---
 
@@ -51,11 +54,17 @@ Selama audit silang antara `master_results.csv`, `photorec_repaired_check.csv`, 
 | Artefak | Ukuran (Byte) | SHA-256 (16 Karakter Awal) |
 | :--- | :---: | :---: |
 | `05_RAW_RESULTS/master_results.csv` | 1.261.180 | `50ee306456d9d7ba` |
-| `00_README/generate_week7_analysis.py` | 16.410 | `df43634e5ab874ae` |
-| `00_README/build_mini_paper_pdf.py` | 13.584 | `f7026514f5a5e52a` |
-| `06_ANALYSIS/figures/fig1_rq1_failure_threshold_curve.png` | 226.226 | `dfc26d51b84016c6` |
-| `06_ANALYSIS/figures/fig2_rq2_rq3_before_vs_after_repair.png` | 231.112 | `bb0735fa9129d941` |
-| `06_ANALYSIS/figures/fig3_runtime_efficiency_per_tool.png` | 169.022 | `39951ef7d8fdadaf` |
-| `06_ANALYSIS/figures/fig4_error_analysis_matrix.png` | 273.482 | `430d88912a38e740` |
-| `08_REPORT/MINI_PAPER_DF07_KELOMPOK07.md` | 45.687 | `e82250dba51084fd` |
+| `00_README/generate_week7_analysis.py` | 21.086 (LF) | `5b424c6779a1a7d4` |
+| `00_README/build_mini_paper_pdf.py` | 13.584 (LF) | `f7026514f5a5e52a` |
+| `06_ANALYSIS/week7_thresholds_summary.csv` | 1.337 | `bda582eae47a1050` |
+| `06_ANALYSIS/week7_classification_recovery_metrics.csv` | 505 | `5e9e2a30250a8d68` |
+| `06_ANALYSIS/week7_paired_comparison.csv` | 282 | `7fa14ccd48b314a3` |
+| `06_ANALYSIS/week7_runtime_statistics.csv` | 740 | `7064a3516c31352e` |
+| `06_ANALYSIS/figures/fig1_rq1_failure_threshold_curve.png` | 225.724 | `9d49328fc90416e8` |
+| `06_ANALYSIS/figures/fig2_rq2_rq3_before_vs_after_repair.png` | 231.181 | `e3762e5fcdefba61` |
+| `06_ANALYSIS/figures/fig3_runtime_efficiency_per_tool.png` | 169.000 | `d3771222409e5907` |
+| `06_ANALYSIS/figures/fig4_error_analysis_matrix.png` | 273.457 | `517b663ba6604dda` |
+| `08_REPORT/MINI_PAPER_DF07_KELOMPOK07.md` | 45.687 (LF) | `e82250dba51084fd` |
 | `08_REPORT/MINI_PAPER_DF07_KELOMPOK07.pdf` | 1.591.864 | `db7a7163bfb8f40c` |
+
+*Catatan format baris:* Pada checkout Windows dengan `core.autocrlf = true`, file `.py` dan `.md` bertanda `(LF)` memiliki ukuran raw CRLF lokal masing-masing `21.538` B (`99e403e8a8b8366e`), `14.019` B (`7b2463b6aa8a36df`), dan `46.115` B (`cc9d159ff974defa`).

@@ -1,5 +1,5 @@
 comparison_pair,total_cases,both_success,both_fail,disagreement_count,agreement_rate
-file vs fidentify (Before),270,270,0,0,1.0
-file vs PhotoRec (Before),270,0,0,270,0.0
-Signature (file) vs Parser (Pillow) (Before),270,0,0,270,0.0
+file vs fidentify (Before),270,0,270,0,1.0
+file vs PhotoRec (Before),270,0,270,0,1.0
+Signature (file) vs Parser (Pillow) (Before),270,0,270,0,1.0
 file vs Pillow (After Repair),270,270,0,0,1.0
