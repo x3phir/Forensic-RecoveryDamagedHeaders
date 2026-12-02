@@ -6,6 +6,15 @@
 
 ---
 
+### DAFTAR ISI DOKUMEN
+1. **Ringkasan Eksekutif Minggu 6**
+2. **Hasil Replikasi 3x (`R1`, `R2`, `R3`) & Statistik Runtime**
+3. **Cross-Tool Comparison & Temuan Alignment Container `.dd`**
+4. **Artefak Final Minggu 6**
+5. **Protokol Integritas & Log Chain of Custody (CoC)**
+
+---
+
 ## 1. Ringkasan Eksekutif Minggu 6
 
 Pada Minggu ke-6, Kelompok 7 menyelesaikan seluruh rangkaian **replikasi 3 kali (`R1`, `R2`, `R3`)**, **validasi silang antar-tool (*cross-tool comparison*)**, dan **finalisasi dataset eksperimen**:
@@ -66,3 +75,9 @@ Berdasarkan `06_ANALYSIS/cross_tool_comparison.csv` dan `05_RAW_RESULTS/week6/ph
 - **Tabel Ringkasan Minggu 6:** `06_ANALYSIS/replication_summary.csv`, `06_ANALYSIS/cross_tool_comparison.csv`
 - **Bukti Visual Eksekusi Elevated:** `07_SCREENSHOTS/run_week6_photorec_rep.png` (tangkapan layar terminal PowerShell Administrator `run_week6_photorec_rep.py`)
 - **Chain of Custody:** `02_GROUND_TRUTH/chain_of_custody.csv`
+
+---
+
+## 5. Protokol Integritas & Log Chain of Custody (CoC)
+
+Seluruh eksekusi replikasi `R1`, `R2`, dan `R3`, pembangunan kontainer hasil perbaikan (`L01_repaired.dd`–`L32_repaired.dd`), validasi silang `PhotoRec 7.2`, serta finalisasi `05_RAW_RESULTS/master_results.csv` (`4.050` baris, SHA-256 `50ee306456d9d7ba`) telah dicatat secara kronologis pada `02_GROUND_TRUTH/chain_of_custody.csv`. Integritas 45 berkas sumber di `01_SOURCE/` diverifikasi ulang oleh `validate_sources.py` (`EXIT 0`, `45/45` cocok) tanpa modifikasi satu byte pun.

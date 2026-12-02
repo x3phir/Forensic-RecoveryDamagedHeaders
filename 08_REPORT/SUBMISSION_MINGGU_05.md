@@ -6,6 +6,17 @@
 
 ---
 
+### DAFTAR ISI DOKUMEN
+1. **Ringkasan Eksekutif Minggu 5**
+2. **Progres Target Minggu 5**
+3. **Prosedur Transparent Header Repair (`00_README/repair_headers.py`)**
+4. **Hasil Validasi Sebelum vs Sesudah Repair (`00_README/validate_repair.py`)**
+5. **Observasi Awal RQ3 & Issue Log**
+6. **Daftar Artefak Output Minggu 5**
+7. **Protokol Integritas & Log Chain of Custody (CoC)**
+
+---
+
 ## 1. Ringkasan Eksekutif Minggu 5
 
 Pada tahapan Minggu ke-5, Kelompok 7 melaksanakan **Eksperimen Utama Tahap 2** sesuai alur Langkah 5 dan Langkah 6 modul:
@@ -109,3 +120,9 @@ Ketika byte header ground truth dari sumber asli tersedia dan kerusakan hanya be
 - **Before/After Analysis CSV:** `06_ANALYSIS/repair_results.csv` (270 baris)
 - **Visual Decode Verification:** `07_SCREENSHOTS/repaired_render_verification.png` (perbandingan render piksel Pillow `01_SOURCE` vs `04_TOOL_OUTPUT/repaired`)
 - **Chain of Custody:** `02_GROUND_TRUTH/chain_of_custody.csv`
+
+---
+
+## 7. Protokol Integritas & Log Chain of Custody (CoC)
+
+Seluruh kegiatan Minggu 5—termasuk verifikasi integritas pra-repair (`45/45` baseline *read-only* dan `270/270` korup), eksekusi `repair_headers.py`, validasi pasca-repair (`file 5.45`, `Pillow 12.2.0`, `fidentify 7.2`), pembuatan kontainer `.dd`, percobaan awal `PhotoRec 7.2` yang diblokir UAC (`[WinError 740]`), hingga eksekusi ulang dengan elevasi Administrator—dicatat secara *append-only* pada `02_GROUND_TRUTH/chain_of_custody.csv` lengkap dengan *hash* SHA-256 setiap berkas keluaran. Berkas asli pada `01_SOURCE/` diverifikasi tetap *unaltered*.

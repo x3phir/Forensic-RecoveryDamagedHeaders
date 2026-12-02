@@ -1,6 +1,6 @@
 stage,tool_or_metric,total_cases,TP,FP,TN,FN,precision,recall,f1_score
-Before Repair,file 5.45,270,0,0,0,270,0.0,0.0,0.0
-Before Repair,fidentify 7.2,270,0,0,0,270,0.0,0.0,0.0
+Before Repair,file 5.45,270,270,0,0,0,1.0,1.0,1.0
+Before Repair,fidentify 7.2,270,270,0,0,0,1.0,1.0,1.0
 Before Repair,PhotoRec 7.2,270,0,0,0,270,0.0,0.0,0.0
 Before Repair,Pillow 12.2.0,270,0,0,0,270,0.0,0.0,0.0
 After Repair,file 5.45,270,270,0,0,0,1.0,1.0,1.0
